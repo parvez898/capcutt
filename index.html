@@ -1,1 +1,287 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Capcutt - Video Editor</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fff;color:#171717}
+button{font-family:inherit;cursor:pointer;border:0}
+.topbar{height:76px;display:flex;align-items:center;
+justify-content:space-between;padding:0 25px}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1.5px}
+.logo span{color:#26b9d8}
+.top-actions{display:flex;gap:25px;align-items:center}
+.top-actions button{font-size:24px;background:none;color:#222}
+.main{max-width:1100px;margin:auto;padding:10px 25px}
+.hero{display:grid;grid-template-columns:1.8fr 1fr;gap:14px}
+.hero-card{height:210px;border-radius:23px;
+background:linear-gradient(135deg,#a2eff5,#64c9e7);
+display:flex;align-items:center;justify-content:center;
+flex-direction:column;gap:13px;color:#071d28;
+transition:.2s}
+.hero-card:nth-child(2){
+background:linear-gradient(135deg,#c4f3fa,#79c9eb)}
+.hero-card:hover{transform:translateY(-3px)}
+.hero-icon{font-size:38px;font-weight:bold}
+.hero-card h2{font-size:23px}
+.free{position:absolute;margin-top:-170px;margin-left:105px;
+background:#fff;padding:7px 13px;border-radius:20px;font-size:13px}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);
+gap:20px 14px;margin-top:28px}
+.tool{background:none;text-align:center;color:#252525}
+.tool-icon{height:100px;background:#f3f4f6;border-radius:20px;
+display:flex;align-items:center;justify-content:center;
+font-size:35px;margin-bottom:9px;transition:.2s}
+.tool:hover .tool-icon{background:#e5f8fb}
+.tool p{font-size:15px}
+.projects{margin-top:65px}
+.section-head{display:flex;justify-content:space-between;
+align-items:center;margin-bottom:25px}
+.section-head h2{font-size:25px}
+.project{display:flex;align-items:center;gap:17px;
+padding:12px;border-radius:14px;cursor:pointer}
+.project:hover{background:#f7f7f7}
+.thumbnail{width:110px;height:90px;border-radius:13px;
+background:#eaf7fa;display:flex;align-items:center;
+justify-content:center;font-size:30px;overflow:hidden}
+.thumbnail img{width:100%;height:100%;object-fit:cover}
+.project-info h3{font-size:18px;margin-bottom:8px}
+.project-info p{color:#777;font-size:14px;margin-top:6px}
+.project-menu{margin-left:auto;font-size:24px;color:#888;
+background:none}
+.sidebar-bg{position:fixed;inset:0;background:#0007;
+z-index:5;display:none}
+.sidebar{position:fixed;left:-310px;top:0;width:290px;
+height:100%;background:#fff;z-index:6;padding:30px 22px;
+transition:.3s;display:flex;flex-direction:column}
+.sidebar.active{left:0}
+.sidebar-bg.active{display:block}
+.profile{display:flex;align-items:center;gap:13px;
+padding:35px 0;border-bottom:1px solid #ddd}
+.avatar{width:65px;height:65px;border-radius:50%;
+background:#dff6fa;display:flex;align-items:center;
+justify-content:center;font-size:30px}
+.profile h3{font-size:16px}
+.menu-items{margin-top:22px}
+.menu-items button{width:100%;padding:17px 5px;
+background:none;text-align:left;font-size:17px;
+display:flex;gap:16px;align-items:center}
+.menu-items button:hover{background:#f3f4f6}
+.bottom-menu{margin-top:auto;border-top:1px solid #ddd;padding-top:15px}
+input[type=file]{display:none}
+.search-box{display:none;padding:10px 25px}
+.search-box input{width:100%;padding:14px;border:1px solid #ddd;
+border-radius:12px;font-size:16px}
+@media(max-width:600px){
+.topbar{padding:0 19px;height:75px}
+.logo{font-size:25px}
+.top-actions{gap:18px}
+.top-actions button{font-size:22px}
+.main{padding:0 19px}
+.hero{grid-template-columns:1.7fr 1fr;gap:10px}
+.hero-card{height:175px;border-radius:20px}
+.hero-card h2{font-size:19px}
+.hero-icon{font-size:32px}
+.free{font-size:11px;margin-top:-140px;margin-left:65px}
+.tools{gap:20px 10px;margin-top:26px}
+.tool-icon{height:85px;border-radius:17px;font-size:31px}
+.tool p{font-size:13px}
+.projects{margin-top:62px}
+.section-head h2{font-size:23px}
+.thumbnail{width:90px;height:85px}
+.project{gap:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="logo">Cap<span>cutt</span></div>
+  <div class="top-actions">
+    <button onclick="toggleSearch()">⌕</button>
+    <button onclick="alert('No new notifications')">♧</button>
+    <button onclick="alert('Settings coming soon')">⚙</button>
+    <button onclick="openSidebar()">☰</button>
+  </div>
+</header>
+
+<div class="search-box" id="searchBox">
+  <input id="searchInput" placeholder="Search tools and projects..."
+  oninput="searchTools(this.value)">
+</div>
+
+<main class="main">
+
+<section class="hero">
+  <button class="hero-card" onclick="document.getElementById('videoFile').click()">
+    <div class="hero-icon">⊞</div>
+    <h2>New Video</h2>
+  </button>
+
+  <button class="hero-card" onclick="document.getElementById('photoFile').click()">
+    <div class="free">Free tools</div>
+    <div class="hero-icon">▣</div>
+    <h2>Edit Photo</h2>
+  </button>
+</section>
+
+<input type="file" id="videoFile" accept="video/*" onchange="addProject(this)">
+<input type="file" id="photoFile" accept="image/*" onchange="editPhoto(this)">
+
+<section class="tools" id="tools">
+
+<button class="tool" onclick="coming('AutoCut')">
+  <div class="tool-icon">▷</div><p>AutoCut</p>
+</button>
+
+<button class="tool" onclick="coming('Retouch')">
+  <div class="tool-icon">✧</div><p>Retouch</p>
+</button>
+
+<button class="tool" onclick="coming('AI Story Maker')">
+  <div class="tool-icon">▤</div><p>AI Story Maker</p>
+</button>
+
+<button class="tool" onclick="coming('AI Generator')">
+  <div class="tool-icon">✧</div><p>AI Generator</p>
+</button>
+
+<button class="tool" onclick="coming('Auto Captions')">
+  <div class="tool-icon">CC</div><p>Auto Captions</p>
+</button>
+
+<button class="tool" onclick="document.getElementById('photoFile').click()">
+  <div class="tool-icon">▧</div><p>Photo Editor</p>
+</button>
+
+<button class="tool" onclick="coming('Desktop Editor')">
+  <div class="tool-icon">▣</div><p>Desktop Editor</p>
+</button>
+
+<button class="tool" onclick="coming('All Tools')">
+  <div class="tool-icon">⠿</div><p>All Tools</p>
+</button>
+
+</section>
+
+<section class="projects">
+  <div class="section-head">
+    <h2>Projects</h2>
+    <button onclick="sortProjects()" style="font-size:23px;background:none">☷</button>
+  </div>
+
+  <div id="projectList">
+    <p style="color:#999;font-size:14px;padding:15px 5px">
+      Your video projects will appear here.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<div class="sidebar-bg" id="sidebarBg" onclick="closeSidebar()"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="profile">
+    <div class="avatar">👤</div>
+    <div>
+      <h3>Capcutt Creator</h3>
+      <p style="font-size:12px;color:#888;margin-top:5px">Free Account</p>
+    </div>
+  </div>
+
+  <div class="menu-items">
+    <button onclick="coming('Help Center')">ⓘ Help Center</button>
+    <button onclick="coming('Manage Account')">♙ Manage Account</button>
+    <button onclick="coming('Scan')">▣ Scan</button>
+  </div>
+
+  <div class="bottom-menu">
+    <button onclick="coming('Switch Account')"
+    style="background:none;padding:17px;font-size:16px">⇄ Switch Account</button>
+    <button onclick="coming('Sign Out')"
+    style="background:none;padding:17px;font-size:16px">⇥ Sign Out</button>
+  </div>
+</aside>
+
+<script>
+function openSidebar(){
+ document.getElementById('sidebar').classList.add('active');
+ document.getElementById('sidebarBg').classList.add('active');
+}
+function closeSidebar(){
+ document.getElementById('sidebar').classList.remove('active');
+ document.getElementById('sidebarBg').classList.remove('active');
+}
+function toggleSearch(){
+ let box=document.getElementById('searchBox');
+ box.style.display=box.style.display==='block'?'none':'block';
+}
+function coming(name){
+ alert(name+' feature will be added in upcoming development.');
+}
+function addProject(input){
+ let file=input.files[0];
+ if(!file)return;
+ let name=file.name.replace(/\.[^/.]+$/,'');
+ let projects=JSON.parse(localStorage.getItem('capcuttProjects')||'[]');
+ projects.unshift({name:name,date:new Date().toLocaleString(),
+ size:(file.size/1024/1024).toFixed(1)+' MB',url:URL.createObjectURL(file)});
+ localStorage.setItem('capcuttProjects',JSON.stringify(projects.slice(0,20)));
+ showProjects();
+ alert('Video selected! Next we will build the video editor.');
+ input.value='';
+}
+function editPhoto(input){
+ if(!input.files[0])return;
+ alert('Photo selected! Photo editor will be developed next.');
+ input.value='';
+}
+function showProjects(){
+ let projects=JSON.parse(localStorage.getItem('capcuttProjects')||'[]');
+ let list=document.getElementById('projectList');
+ if(!projects.length)return;
+ list.innerHTML='';
+ projects.forEach((p,i)=>{
+ let item=document.createElement('div');
+ item.className='project';
+ item.innerHTML=`
+ <div class="thumbnail">🎬</div>
+ <div class="project-info">
+ <h3></h3><p></p><p>✂ ${p.size}</p>
+ </div>
+ <button class="project-menu" onclick="deleteProject(${i})">•••</button>`;
+ item.querySelector('h3').textContent=p.name;
+ item.querySelectorAll('p')[0].textContent=p.date;
+ list.appendChild(item);
+ });
+}
+function deleteProject(i){
+ let projects=JSON.parse(localStorage.getItem('capcuttProjects')||'[]');
+ projects.splice(i,1);
+ localStorage.setItem('capcuttProjects',JSON.stringify(projects));
+ showProjects();
+}
+function sortProjects(){
+ let projects=JSON.parse(localStorage.getItem('capcuttProjects')||'[]');
+ projects.reverse();
+ localStorage.setItem('capcuttProjects',JSON.stringify(projects));
+ showProjects();
+}
+function searchTools(value){
+ document.querySelectorAll('.tool').forEach(tool=>{
+ tool.style.display=tool.innerText.toLowerCase().includes(value.toLowerCase())?'':'none';
+ });
+}
+showProjects();
+</script>
+
+</body>
+</html>
