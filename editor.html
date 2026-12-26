@@ -1,0 +1,291 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Capcutt Editor</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#171717;font-family:Arial,sans-serif}
+button{border:0;cursor:pointer;font-weight:600}
+.top{height:58px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee}
+.top button{background:#f2f2f2;color:#222;padding:10px 14px;border-radius:9px}
+.brand{font-size:19px;font-weight:800}
+.export{background:#111!important;color:#fff!important}
+main{max-width:850px;margin:auto;padding:14px}
+.preview{background:#111;border-radius:12px;height:min(48vh,390px);display:flex;align-items:center;justify-content:center;overflow:hidden}
+video{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+.empty{color:#ddd;text-align:center;padding:20px}
+.controls{display:flex;align-items:center;justify-content:center;gap:25px;padding:15px}
+.controls button{background:#f0f0f0;border-radius:50%;width:42px;height:42px;font-size:17px}
+.time{font-size:12px;color:#666;text-align:center}
+.section{margin-top:18px}
+.section-title{font-weight:700;margin-bottom:12px}
+.timeline{background:#f5f5f5;padding:12px;border-radius:12px;overflow:hidden}
+.track{min-height:65px;background:#e4e4e4;border:2px solid #999;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#555;font-size:12px;overflow:hidden;padding:8px;text-align:center}
+.trim-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.trim-controls label{font-size:12px;color:#555}
+input[type=range]{width:100%;accent-color:#222;margin-top:10px}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.tool{background:#f3f3f3;color:#222;border-radius:10px;padding:14px 4px;font-size:12px}
+.tool span{display:block;font-size:21px;margin-bottom:8px}
+.bottom{display:flex;gap:8px;overflow-x:auto;padding:14px 0}
+.bottom button{white-space:nowrap;background:#f1f1f1;padding:12px;border-radius:9px}
+.note{font-size:12px;color:#777;line-height:1.5;margin-top:16px}
+input[type=file]{display:none}
+@media(min-width:650px){
+main{padding:22px}
+.tools{grid-template-columns:repeat(6,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+<button onclick="location.href='./'">✕</button>
+<div class="brand">Capcutt Editor</div>
+<button class="export" onclick="exportNotice()">Export</button>
+</header>
+
+<main>
+
+<div class="preview" id="preview">
+<div class="empty">Select a video to start editing</div>
+</div>
+
+<div style="text-align:center;margin-top:14px">
+<button onclick="document.getElementById('videoFile').click()"
+style="background:#171717;color:white;padding:12px 20px;border-radius:9px">
+＋ Add Video
+</button>
+<input type="file" id="videoFile" accept="video/*">
+</div>
+
+<div class="controls">
+<button onclick="seek(-5)">↶</button>
+<button onclick="togglePlay()" id="playButton">▶</button>
+<button onclick="seek(5)">↷</button>
+</div>
+
+<div class="time">
+<span id="current">00:00</span> /
+<span id="duration">00:00</span>
+</div>
+
+<section class="section">
+<div class="section-title">Timeline</div>
+
+<div class="timeline">
+<div class="track" id="track">Your video timeline will appear here</div>
+
+<div class="trim-controls">
+<label>
+Start: <span id="startLabel">0.0s</span>
+<input type="range" id="trimStart" min="0" max="0" value="0" step="0.1">
+</label>
+
+<label>
+End: <span id="endLabel">0.0s</span>
+<input type="range" id="trimEnd" min="0" max="0" value="0" step="0.1">
+</label>
+</div>
+
+<button onclick="previewTrim()"
+style="margin-top:15px;background:#222;color:white;padding:11px;border-radius:8px">
+Preview Trim
+</button>
+</div>
+</section>
+
+<section class="section">
+<div class="section-title">Editing Tools</div>
+
+<div class="tools">
+<button class="tool" onclick="showTool('Trim')"><span>✂️</span>Trim</button>
+<button class="tool" onclick="showTool('Split')"><span>◫</span>Split</button>
+<button class="tool" onclick="showTool('Audio')"><span>♫</span>Audio</button>
+<button class="tool" onclick="showTool('Text')"><span>T</span>Text</button>
+<button class="tool" onclick="showTool('Filters')"><span>◐</span>Filters</button>
+<button class="tool" onclick="showTool('Effects')"><span>✧</span>Effects</button>
+<button class="tool" onclick="showTool('Overlay')"><span>▧</span>Overlay</button>
+<button class="tool" onclick="showTool('Ratio')"><span>□</span>Ratio</button>
+<button class="tool" onclick="showTool('Speed')"><span>⏩</span>Speed</button>
+<button class="tool" onclick="showTool('Stickers')"><span>☺</span>Stickers</button>
+<button class="tool" onclick="showTool('Adjust')"><span>☷</span>Adjust</button>
+<button class="tool" onclick="showTool('Background')"><span>▤</span>Background</button>
+</div>
+</section>
+
+<div class="bottom">
+<button onclick="showTool('Captions')">Captions</button>
+<button onclick="showTool('Transitions')">Transitions</button>
+<button onclick="showTool('Animation')">Animation</button>
+<button onclick="showTool('Music')">Music</button>
+<button onclick="showTool('Export Settings')">Export Settings</button>
+</div>
+
+<p class="note">
+Capcutt Editor prototype. Video preview, playback and trim-range preview are available. More editing functions and actual video export will be added in future updates.
+</p>
+
+</main>
+
+<script>
+let video = null;
+let videoURL = null;
+let trimStart = 0;
+let trimEnd = 0;
+
+const fileInput = document.getElementById("videoFile");
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "00:00";
+
+  const minutes = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+
+  return String(minutes).padStart(2, "0") + ":" +
+         String(secs).padStart(2, "0");
+}
+
+fileInput.addEventListener("change", function() {
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (videoURL) {
+    URL.revokeObjectURL(videoURL);
+  }
+
+  videoURL = URL.createObjectURL(file);
+
+  const preview = document.getElementById("preview");
+  preview.innerHTML = "";
+
+  video = document.createElement("video");
+  video.src = videoURL;
+  video.playsInline = true;
+  video.preload = "metadata";
+
+  preview.appendChild(video);
+
+  video.addEventListener("loadedmetadata", function() {
+    trimStart = 0;
+    trimEnd = video.duration;
+
+    const start = document.getElementById("trimStart");
+    const end = document.getElementById("trimEnd");
+
+    start.max = video.duration;
+    end.max = video.duration;
+
+    start.value = 0;
+    end.value = video.duration;
+
+    document.getElementById("duration").textContent =
+      formatTime(video.duration);
+
+    document.getElementById("endLabel").textContent =
+      video.duration.toFixed(1) + "s";
+
+    document.getElementById("track").textContent = file.name;
+  });
+
+  video.addEventListener("timeupdate", function() {
+    document.getElementById("current").textContent =
+      formatTime(video.currentTime);
+
+    if (video.currentTime >= trimEnd && !video.paused) {
+      video.pause();
+      video.currentTime = trimStart;
+      document.getElementById("playButton").textContent = "▶";
+    }
+  });
+
+  this.value = "";
+});
+
+function togglePlay() {
+  if (!video) {
+    alert("Please add a video first.");
+    return;
+  }
+
+  if (video.paused) {
+    if (video.currentTime < trimStart ||
+        video.currentTime >= trimEnd) {
+      video.currentTime = trimStart;
+    }
+
+    video.play().then(function() {
+      document.getElementById("playButton").textContent = "Ⅱ";
+    }).catch(function() {
+      alert("Video could not be played.");
+    });
+
+  } else {
+    video.pause();
+    document.getElementById("playButton").textContent = "▶";
+  }
+}
+
+function seek(amount) {
+  if (!video) {
+    alert("Please add a video first.");
+    return;
+  }
+
+  video.currentTime = Math.max(
+    trimStart,
+    Math.min(trimEnd, video.currentTime + amount)
+  );
+}
+
+document.getElementById("trimStart").addEventListener("input", function() {
+  trimStart = Math.min(Number(this.value), trimEnd);
+  this.value = trimStart;
+
+  document.getElementById("startLabel").textContent =
+    trimStart.toFixed(1) + "s";
+});
+
+document.getElementById("trimEnd").addEventListener("input", function() {
+  trimEnd = Math.max(Number(this.value), trimStart);
+  this.value = trimEnd;
+
+  document.getElementById("endLabel").textContent =
+    trimEnd.toFixed(1) + "s";
+});
+
+function previewTrim() {
+  if (!video) {
+    alert("Please add a video first.");
+    return;
+  }
+
+  if (trimEnd <= trimStart) {
+    alert("Choose a valid trim range.");
+    return;
+  }
+
+  video.pause();
+  video.currentTime = trimStart;
+  document.getElementById("playButton").textContent = "▶";
+}
+
+function showTool(name) {
+  alert(name + " tool will be implemented in the next development step.");
+}
+
+function exportNotice() {
+  alert("Actual video export will be implemented in a future development step.");
+}
+</script>
+
+</body>
+</html>
